@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة سبع - للأدوات المدرسية والوازم المكتبية</title>
+    <meta name="description" content="متجر يوفر جميع الأدوات المدرسية واللوازم المكتبية مع عروض موسمية وخدمة زبائن سريعة في الجلفة، الجزائر">
+    <meta property="og:title" content="مؤسسة سبع - للأدوات المدرسية والوازم المكتبية">
+    <meta property="og:description" content="جميع الأدوات المدرسية واللوازم المكتبية بأفضل الأسعار في الجلفة، الجزائر">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #f57c00;
+            --secondary-light: #ffb74d;
+            --neutral: #f5f5f5;
+            --neutral-dark: #e0e0e0;
+            --text: #333;
+            --text-light: #777;
+            --white: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary: #4fc3f7;
+            --primary-dark: #29b6f6;
+            --secondary: #ffb74d;
+            --secondary-light: #ffa726;
+            --neutral: #2c2c2c;
+            --neutral-dark: #1a1a1a;
+            --text: #f5f5f5;
+            --text-light: #b0b0b0;
+            --white: #1e1e1e;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--neutral);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--neutral-dark);
+            border-radius: 4px;
+            width: 200px;
+            background-color: var(--neutral);
+            color: var(--text);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .product-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .btn-add {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            flex: 1;
+        }
+
+        .btn-add:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        /* Offers Section */
+        .offers-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--neutral);
+        }
+
+        .offers-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .offers-slider::-webkit-scrollbar-track {
+            background: var(--neutral);
+            border-radius: 4px;
+        }
+
+        .offers-slider::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .offer-card {
+            flex: 0 0 300px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::after {
+            content: 'عرض خاص';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            font-weight: bold;
+            transform: rotate(-45deg);
+            font-size: 0.8rem;
+        }
+
+        .offer-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .offer-desc {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* Testimonials Section */
+        .testimonials-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-card {
+            flex: 0 0 100%;
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: 0 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .testimonial-text::before {
+            top: -1rem;
+            right: 0;
+        }
+
+        .testimonial-text::after {
+            bottom: -2rem;
+            left: 0;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+
+        .stars {
+            color: var(--secondary);
+            margin-top: 0.5rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-nav-btn {
+            background-color: var(--neutral-dark);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .testimonial-nav-btn.active {
+            background-color: var(--primary);
+        }
+
+        /* About Section */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-features {
+            margin: 1.5rem 0;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .about-feature i {
+            color: var(--secondary);
+            margin-left: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-left: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            background-color: var(--primary-dark);
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--neutral-dark);
+            border-radius: 4px;
+            background-color: var(--neutral);
+            color: var(--text);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        .form-error {
+            color: #e53935;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: var(--white);
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            color: var(--text);
+            padding: 3rem 0 1rem;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-right: 5px;
+        }
+
+        .footer-hours li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .footer-hours span:first-child {
+            font-weight: 500;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--neutral-dark);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Mini Cart */
+        .mini-cart {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            width: 300px;
+            z-index: 999;
+            transform: translateX(-150%);
+            transition: transform 0.3s ease;
+        }
+
+        .mini-cart.open {
+            transform: translateX(0);
+        }
+
+        .cart-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--neutral-dark);
+        }
+
+        .cart-items {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--neutral-dark);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #e53935;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--neutral-dark);
+        }
+
+        .cart-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .cart-actions .btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .nav {
+                order: 3;
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+
+            .nav.active {
+                display: block;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid var(--neutral-dark);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .search-container {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 4rem 0;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .mini-cart {
+                width: 90%;
+                left: 5%;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lazy-load {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .lazy-load.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .hero, .search-container, .theme-toggle, 
+            .product-actions, .testimonial-nav, .social-links,
+            .contact-form, footer, .mini-cart {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .section {
+                padding: 1rem 0;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">مؤسسة <span>سبع</span></a>
+            
+            <button class="mobile-toggle">☰</button>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-link">الرئيسية</a></li>
+                    <li><a href="#products" class="nav-link">المنتجات</a></li>
+                    <li><a href="#offers" class="nav-link">العروض</a></li>
+                    <li><a href="#about" class="nav-link">عن المؤسسة</a></li>
+                    <li><a href="#contact" class="nav-link">التواصل</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="ابحث عن منتج...">
+                </div>
+                <button class="theme-toggle">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">مؤسسة سبع للأدوات المدرسية والوازم المكتبية</h1>
+            <p class="hero-subtitle">جميع الأدوات المدرسية واللوازم المكتبية تحت سقف واحد بأسعار تنافسية وجودة عالية</p>
+            <div class="hero-actions">
+                <a href="#products" class="btn btn-primary">تسوق الآن</a>
+                <a href="#contact" class="btn btn-secondary">اتصل بنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">عروض موسمية</h2>
+            <div class="offers-slider">
+                <div class="offer-card">
+                    <h3 class="offer-title">خصم 20% على القرطاسية</h3>
+                    <p class="offer-desc">احصل على خصم 20% على جميع أنواع الدفاتر والأقلام والمسطرة حتى نهاية الشهر</p>
+                    <a href="#products" class="btn btn-primary">استفد الآن</a>
+                </div>
+                <div class="offer-card">
+                    <h3 class="offer-title">عرض الحقائب المدرسية</h3>
+                    <p class="offer-desc">اشترِ حقيبتين مدرسيتين واحصل على الثالثة مجاناً. العرض لفترة محدودة</p>
+                    <a href="#products" class="btn btn-primary">استفد الآن</a>
+                </div>
+                <div class="offer-card">
+                    <h3 class="offer-title">خصم على اللوازم الهندسية</h3>
+                    <p class="offer-desc">خصم 15% على جميع الطقم الهندسية والآلات الحاسبة للطلاب</p>
+                    <a href="#products" class="btn btn-primary">استفد الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">لماذا نحن؟</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">✓</div>
+                    <h3 class="feature-title">جودة عالية</h3>
+                    <p>نوفر منتجات عالية الجودة من أفضل الماركات العالمية والمحلية</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">أسعار تنافسية</h3>
+                    <p>أسعارنا مناسبة للجميع مع عروض وتخفيضات دائمة</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">توصيل سريع</h3>
+                    <p>خدمة توصيل سريعة ومجانية داخل مدينة الجلفة</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">خدمة ما بعد البيع</h3>
+                    <p>دعم فني وخدمة عملاء متوفرة على مدار الأسبوع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">آراء عملائنا</h2>
+            <div class="testimonials-container">
+                <div class="testimonials-slider" id="testimonials-slider">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">تعاملت مع مؤسسة سبع لشراء المستلزمات المدرسية لأطفالي وكانت تجربة رائعة. المنتجات ذات جودة عالية والأسعار مناسبة.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">م</div>
+                            <div>
+                                <h4>محمد أحمد</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">خدمة توصيل سريعة ومنتجات أصلية. أنصح الجميع بالتعامل مع مؤسسة سبع للحصول على أفضل الأدوات المدرسية.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ف</div>
+                            <div>
+                                <h4>فاطمة الزهراء</h4>
+                                <div class="stars">★★★★☆</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">اشتريت جميع مستلزمات الفصل من مؤسسة سبع وكان السعر الإجمالي أقل من المتوقع بجودة عالية. شكراً لكم.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ي</div>
+                            <div>
+                                <h4>يوسف عبد الله</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button class="testimonial-nav-btn active"></button>
+                    <button class="testimonial-nav-btn"></button>
+                    <button class="testimonial-nav-btn"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">عن المؤسسة</h2>
+            <div class="about-container">
+                <div class="about-content">
+                    <h3>مؤسسة سبع للأدوات المدرسية والوازم المكتبية</h3>
+                    <p>نحن مؤسسة رائدة في مجال توفير الأدوات المدرسية واللوازم المكتبية في مدينة الجلفة والمناطق المجاورة. نعمل منذ أكثر من 10 سنوات على توفير أفضل المنتجات بأسعار تنافسية.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i>✓</i>
+                            <span>أكثر من 1000 منتج متنوع</span>
+                        </div>
+                        <div class="about-feature">
+                            <i>✓</i>
+                            <span>خدمة عملاء على مدار الساعة</span>
+                        </div>
+                        <div class="about-feature">
+                            <i>✓</i>
+                            <span>توصيل مجاني داخل المدينة</span>
+                        </div>
+                        <div class="about-feature">
+                            <i>✓</i>
+                            <span>ضمان الجودة والاستبدال</span>
+                        </div>
+                    </div>
+                    
+                    <p>نسعى دائماً لتلبية احتياجات عملائنا من خلال توفير أحدث المنتجات وأجودها، مع الحفاظ على أسعار مناسبة للجميع.</p>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102627.454469213!2d3.223229377911816!3d34.67840645046851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128e4f953c8c57a7%3A0xcb5b6e43995cda62!2sDjelfa!5e0!3m2!1sen!2sdz!4v1647289683915!5m2!1sen!2sdz" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>اتصل بنا</h3>
+                            <p><a href="tel:+213676556403">+213 676 55 64 03</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>عنواننا</h3>
+                            <p>حي باب الشارف، الجلفة، الجزائر، 17000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h3>ساعات العمل</h3>
+                            <p>السبت إلى الخميس: 8:00 ص - 8:00 م<br>الجمعة: 4:00 م - 8:00 م</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div>
+                            <h3>تابعنا على</h3>
+                            <div class="social-links">
+                                <a href="#" class="social-link">f</a>
+                                <a href="#" class="social-link">in</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-input" required>
+                            <div class="form-error" id="nameError">الاسم يجب أن يحتوي على 3 أحرف على الأقل</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-input" required>
+                            <div class="form-error" id="emailError">البريد الإلكتروني غير صحيح</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">الرسالة</label>
+                            <textarea id="message" class="form-textarea" required></textarea>
+                            <div class="form-error" id="messageError">الرسالة يجب أن تحتوي على 10 أحرف على الأقل</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div>
+                    <a href="#" class="footer-logo">مؤسسة <span>سبع</span></a>
+                    <p class="footer-desc">متجر يوفر جميع الأدوات المدرسية واللوازم المكتبية مع عروض موسمية وخدمة زبائن سريعة.</p>
+                    <p>حي باب الشارف، الجلفة، الجزائر، 17000</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#offers">العروض</a></li>
+                        <li><a href="#about">عن المؤسسة</a></li>
+                        <li><a href="#contact">التواصل</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">ساعات العمل</h3>
+                    <ul class="footer-hours">
+                        <li><span>السبت - الخميس:</span> <span>8:00 ص - 8:00 م</span></li>
+                        <li><span>الجمعة:</span> <span>4:00 م - 8:00 م</span></li>
+                        <li><span>الجمعة:</span> <span>مغلق</span></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li>📞 <a href="tel:+213676556403">+213 676 55 64 03</a></li>
+                        <li>📍 حي باب الشارف، الجلفة، الجزائر</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 مؤسسة سبع للأدوات المدرسية والوازم المكتبية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mini Cart -->
+    <div class="mini-cart" id="miniCart">
+        <h3 class="cart-title">سلة التسوق</h3>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded by JavaScript -->
+        </div>
+        <div class="cart-total">
+            <span>الإجمالي:</span>
+            <span id="cartTotal">0 دج</span>
+        </div>
+        <div class="cart-actions">
+            <button class="btn btn-primary" onclick="checkout()">إتمام الشراء</button>
+            <button class="btn btn-secondary" onclick="closeCart()">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المنتجات
+        const products = [
+            {"id":1, "name":"قلم حبر أزرق فاخر", "price": "120 دج", "img":"/assets/img/01.jpg", "category":"أقلام"},
+            {"id":2, "name":"قلم رصاص HB", "price": "60 دج",  "img":"/assets/img/02.jpg", "category":"أقلام"},
+            {"id":3, "name":"حقيبة مدرسية متينة", "price": "4500 دج", "img":"/assets/img/03.jpg", "category":"حقائب"},
+            {"id":4, "name":"دفتر 96 صفحة", "price": "180 دج", "img":"/assets/img/04.jpg", "category":"دفاتر"},
+            {"id":5, "name":"ألوان خشبية 12 لون", "price": "650 دج", "img":"/assets/img/05.jpg", "category":"ألوان"},
+            {"id":6, "name":"مسطرة 30 سم", "price": "120 دج", "img":"/assets/img/06.jpg", "category":"أدوات"},
+            {"id":7, "name":"ممحاة ناعمة", "price": "80 دج",  "img":"/assets/img/07.jpg", "category":"أدوات"},
+            {"id":8, "name":"طقم هندسي كامل", "price": "900 دج",  "img":"/assets/img/08.jpg", "category":"هندسة"},
+            {"id":9, "name":"ملفات بلاستيكية A4", "price": "200 دج", "img":"/assets/img/09.jpg", "category":"ملفات"},
+            {"id":10,"name":"آلة حاسبة علمية", "price": "3200 دج", "img":"/assets/img/10.jpg", "category":"إلكترونيات"}
+        ];
+
+        // تهيئة المتغيرات
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        const testimonialNavs = document.querySelectorAll('.testimonial-nav-btn');
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل المنتجات
+            renderProducts();
+            
+            // تحديث عربة التسوق
+            updateCart();
+            
+            // تهيئة التمرير السلس
+            initSmoothScroll();
+            
+            // تهيئة وضع الألوان
+            initTheme();
+            
+            // تهيئة الشهادات
+            initTestimonials();
+            
+            // تهيئة نموذج الاتصال
+            initContactForm();
+            
+            // تهيئة التحميل البطيء للصور
+            initLazyLoading();
+            
+            // تهيئة البحث
+            initSearch();
+            
+            // تهيئة القائمة المتحركة للجوال
+            initMobileMenu();
+        });
+
+        // عرض المنتجات
+        function renderProducts(filteredProducts = products) {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card lazy-load';
+                productCard.innerHTML = `
+                    <div class="product-image">${product.name}</div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-category">${product.category}</p>
+                        <p class="product-price">${product.price}</p>
+                        <div class="product-actions">
+                            <button class="btn-add" onclick="addToCart(${product.id})">إضافة للسلة</button>
+                            <a href="https://wa.me/213676556403?text=مرحباً، أريد الاستفسار عن ${encodeURIComponent(product.name)}" class="btn-whatsapp" target="_blank">واتساب</a>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // تشغيل تأثير الظهور للمنتجات
+            setTimeout(() => {
+                document.querySelectorAll('.lazy-load').forEach(el => {
+                    el.classList.add('loaded');
+                });
+            }, 100);
+        }
+
+        // إضافة منتج إلى السلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            showCart();
+        }
+
+        // تحديث عربة التسوق
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price} × ${item.quantity}</div>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
+                `;
+                cartItems.appendChild(itemElement);
+                
+                // حساب الإجمالي
+                const price = parseInt(item.price);
+                total += price * item.quantity;
+            });
+            
+            cartTotal.textContent = `${total} دج`;
+        }
+
+        // إزالة منتج من السلة
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        // إظهار عربة التسوق
+        function showCart() {
+            document.getElementById('miniCart').classList.add('open');
+        }
+
+        // إخفاء عربة التسوق
+        function closeCart() {
+            document.getElementById('miniCart').classList.remove('open');
+        }
+
+        // إتمام عملية الشراء
+        function checkout() {
+            if (cart.length === 0) {
+                alert('سلة التسوق فارغة');
+                return;
+            }
+            
+            const message = cart.map(item => `${item.name} - ${item.quantity} × ${item.price}`).join('%0A');
+            const total = cart.reduce((sum, item) => sum + (parseInt(item.price) * item.quantity), 0);
+            const whatsappUrl = `https://wa.me/213676556403?text=أريد شراء المنتجات التالية:%0A${message}%0A%0Aالإجمالي: ${total} دج`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // تهيئة التمرير السلس
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // تهيئة وضع الألوان
+        function initTheme() {
+            const themeToggle = document.querySelector('.theme-toggle');
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            
+            // تعيين الوضع الافتراضي
+            if (localStorage.getItem('theme') === 'dark' || 
+                (localStorage.getItem('theme') !== 'light' && prefersDarkScheme.matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.textContent = '🌙';
+            }
+            
+            // تبديل الوضع
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                if (currentTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.textContent = '☀️';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.textContent = '🌙';
+                }
+            });
+        }
+
+        // تهيئة الشهادات
+        function initTestimonials() {
+            // عرض الشهادة الأولى
+            showTestimonial(0);
+            
+            // إضافة مستمعي الأحداث لأزرار التنقل
+            testimonialNavs.forEach((nav, index) => {
+                nav.addEventListener('click', () => {
+                    showTestimonial(index);
+                });
+            });
+            
+            // تبديل تلقائي للشهادات كل 5 ثوان
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000);
+        }
+
+        // عرض شهادة محددة
+        function showTestimonial(index) {
+            // إخفاء جميع الشهادات
+            testimonials.forEach(testimonial => {
+                testimonial.style.display = 'none';
+            });
+            
+            // إزالة النشاط من جميع أزرار التنقل
+            testimonialNavs.forEach(nav => {
+                nav.classList.remove('active');
+            });
+            
+            // عرض الشهادة المحددة
+            testimonials[index].style.display = 'block';
+            testimonialNavs[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        // تهيئة نموذج الاتصال
+        function initContactForm() {
+            const form = document.getElementById('contactForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // التحقق من صحة البيانات
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                let isValid = true;
+                
+                // التحقق من الاسم
+                if (name.length < 3) {
+                    document.getElementById('nameError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('nameError').style.display = 'none';
+                }
+                
+                // التحقق من البريد الإلكتروني
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').style.display = 'none';
+                }
+                
+                // التحقق من الرسالة
+                if (message.length < 10) {
+                    document.getElementById('messageError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('messageError').style.display = 'none';
+                }
+                
+                // إذا كانت البيانات صحيحة، إرسال النموذج
+                if (isValid) {
+                    // هنا يمكنك إضافة كود إرسال النموذج إلى الخادم
+                    alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');
+                    form.reset();
+                }
+            });
+        }
+
+        // تهيئة التحميل البطيء للصور
+        function initLazyLoading() {
+            const lazyElements = document.querySelectorAll('.lazy-load');
+            
+            const lazyObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('loaded');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            lazyElements.forEach(element => {
+                lazyObserver.observe(element);
+            });
+        }
+
+        // تهيئة البحث
+        function initSearch() {
+            const searchInput = document.querySelector('.search-input');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm.length < 2) {
+                    renderProducts();
+                    return;
+                }
+                
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) || 
+                    product.category.toLowerCase().includes(searchTerm)
+                );
+                
+                renderProducts(filteredProducts);
+            });
+        }
+
+        // تهيئة القائمة المتحركة للجوال
+        function initMobileMenu() {
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const nav = document.querySelector('.nav');
+            
+            mobileToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                });
+            });
+        }
+
+        // بيانات منظمة لتحسين محركات البحث
+        const structuredData = {
+            "@context": "https://schema.org",
+            "@type": "OfficeEquipmentStore",
+            "name": "مؤسسة سبع للأدوات المدرسية والوازم المكتبية",
+            "description": "متجر يوفر جميع الأدوات المدرسية واللوازم المكتبية مع عروض موسمية وخدمة زبائن سريعة.",
+            "telephone": "+213676556403",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "حي باب الشارف",
+                "addressLocality": "الجلفة",
+                "addressCountry": "الجزائر",
+                "postalCode": "17000"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "34.6784",
+                "longitude": "3.2232"
+            },
+            "openingHours": [
+                "Sat-Thu 08:00-20:00",
+                "Fri 16:00-20:00"
+            ],
+            "url": window.location.href
+        };
+
+        // إضافة البيانات المنظمة إلى الصفحة
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(structuredData);
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
